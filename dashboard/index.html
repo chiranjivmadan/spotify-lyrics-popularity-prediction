@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d20">
+  <meta name="description" content="Lyrics Forensics Lab: an independent interactive research exhibit testing whether song lyrics can predict recorded Spotify popularity.">
+  <title>LYRIC//LAB — The Popularity Experiment</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="data/aggregates.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to the experiment</a>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="wordmark" href="#intro" aria-label="Lyric Lab, return to introduction"><span class="mark">//</span> LYRIC<span class="wordmark-slash">/</span>LAB <span class="wordmark-small">POPULARITY EXPERIMENT</span></a>
+    <nav class="site-nav" aria-label="Lab workspaces">
+      <a href="#microscope">01 / Microscope</a>
+      <a href="#arena">02 / Model arena</a>
+      <a href="#mixer">03 / Cutoff mixer</a>
+      <a href="#paradox">04 / The paradox</a>
+    </nav>
+    <a class="header-cta" href="#workspace">Enter the lab <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="intro" id="intro" aria-labelledby="hero-title">
+      <div class="intro-content">
+        <p class="eyebrow"><span class="signal-dot"></span> AN INTERACTIVE DATA-SCIENCE EXPERIMENT <span class="quiet">/ independent research</span></p>
+        <h1 id="hero-title">Can you hear<br><em>popularity</em><br>in the <span class="outline">words?</span></h1>
+        <p class="intro-sub">We gave machine-learning models the lyrics, and nothing else. Then we asked whether the words could distinguish tracks with higher recorded Spotify popularity.</p>
+        <div class="verdict-block">
+          <div class="verdict-question">Place your bet before you see the evidence.</div>
+          <div class="verdict-options" role="group" aria-label="Your prediction"><button type="button" data-bet="yes" aria-pressed="false">Yes, lyrics can <span>↗</span></button><button type="button" data-bet="no" aria-pressed="false">Probably not <span>↗</span></button><button type="button" data-bet="maybe" aria-pressed="false">It's complicated <span>↗</span></button></div>
+          <div class="verdict-reveal" id="verdict-reveal" aria-live="polite">Choose an answer to reveal what we found.</div>
+        </div>
+        <div class="hero-actions"><a class="btn btn-primary" href="#workspace">Explore the evidence <span>↘</span></a><span class="hint">No account. No uploads. Just the research.</span></div>
+      </div>
+      <div class="hero-art" aria-label="A conceptual illustration showing lyrical patterns that overlap despite different popularity categories" role="img">
+        <div class="art-top"><span>ANALYSIS / 001</span><span class="live-flag"><i></i> SIGNAL DETECTED</span></div>
+        <div class="poster-title">WORDS ≠<br>DESTINY</div>
+        <div class="pattern" aria-hidden="true" id="pattern"></div>
+        <div class="art-bottom"><span>RECORDED POPULARITY<br>IS NOT THE SAME AS A HIT FORECAST</span><span class="art-big-number">0.64<small>best held-out ROC–AUC (rounded)</small></span></div>
+      </div>
+      <div class="hero-foot"><div><strong>15,405</strong><span>English-language tracks analyzed</span></div><div><strong>7,022</strong><span>Popularity score 50 or above</span></div><div><strong>8,383</strong><span>Below 50</span></div><div><strong>0</strong><span>Audio or artist features used to fit models</span></div></div>
+    </section>
+
+    <section class="workspace" id="workspace" aria-labelledby="workspace-title">
+      <div class="section-cap"><span>EXPERIMENT STATIONS</span><span>INTERACT WITH THE EVIDENCE · NOT A PERSONAL SONG PREDICTOR</span></div>
+      <div class="workspace-intro"><div><p class="eyebrow">YOU'RE IN THE LAB</p><h2 id="workspace-title">Touch the evidence.</h2><p>Four instruments. Four different ways to see why word patterns carry some information, but cannot settle the popularity question.</p></div><div class="station-index" aria-hidden="true">01 — 04 <span>↓</span></div></div>
+
+      <article class="station" id="microscope" aria-labelledby="micro-title">
+        <div class="station-label"><span class="station-number">01</span><span>FEATURE MICROSCOPE</span><span class="station-symbol">⌕</span></div>
+        <div class="station-grid">
+          <div class="station-copy"><h3 id="micro-title">Look closer.<br><em>Spot the overlap.</em></h3><p>Pick a property of the lyrics. The bars show the distribution within each popularity group, so you can compare them fairly.</p><div class="instrument-note">If two groups have similar shapes, that feature alone doesn't neatly separate them.</div><div class="mini-legend"><span><i class="swatch purple"></i> Popularity 50+</span><span><i class="swatch orange"></i> Below 50</span></div></div>
+          <div class="instrument microscope-instrument"><div class="instrument-head"><span>FEATURE SELECTOR</span><span>RECORDS / VERIFIED AGGREGATES</span></div><div class="selector-pads" id="feature-select" role="group" aria-label="Lyric property"><button type="button" data-feature="Lyric length" aria-pressed="true">Length</button><button type="button" data-feature="Vocabulary richness" aria-pressed="false">Vocabulary</button><button type="button" data-feature="Sentiment" aria-pressed="false">Sentiment</button><button type="button" data-feature="Repetition" aria-pressed="false">Repetition</button></div>
+            <div class="feature-description" id="feature-description"></div><div class="micro-axis"><span>LYRIC FEATURE BIN</span><span>PERCENT WITHIN EACH GROUP</span></div><div class="microplot" id="microplot" role="group" aria-label="Select a bin to inspect category percentages"></div><div class="micro-readout" id="micro-readout" aria-live="polite"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="station" id="arena" aria-labelledby="arena-title">
+        <div class="station-label"><span class="station-number">02</span><span>THE MODEL ARENA</span><span class="station-symbol">◇</span></div>
+        <div class="station-grid"><div class="station-copy"><h3 id="arena-title">Can smart beat <em>simple?</em></h3><p>Choose your test: ordering tracks by popularity, or making a yes/no call at a fixed cutoff. Then choose a contender to inspect.</p><div class="instrument-note">A ranking score above 0.50 shows some signal. But the naive “always popular” rule can beat trained models on F1.</div><button type="button" class="ghost-action" id="challenge-button">Reveal the surprise <span>↗</span></button></div>
+          <div class="instrument arena-instrument"><div class="instrument-head"><span>HELD-OUT TEST / MODEL SHOWDOWN</span><span>HIGHER SCORE IS BETTER</span></div><div class="toggle-track" id="metric-toggle" role="group" aria-label="Choose evaluation question"><button type="button" data-metric="roc_auc" aria-pressed="true">Can it rank tracks? <small>ROC–AUC</small></button><button type="button" data-metric="f1" aria-pressed="false">Can it say yes/no? <small>F1 @ 0.50</small></button></div><div id="arena-bars" class="arena-bars" role="group" aria-label="Select a model to learn more"></div><div id="model-insight" class="arena-detail" aria-live="polite"></div><div id="challenge-reveal" class="challenge-reveal" hidden></div></div>
+        </div>
+      </article>
+
+      <article class="station" id="mixer" aria-labelledby="mixer-title">
+        <div class="station-label"><span class="station-number">03</span><span>THE CUTOFF MIXER</span><span class="station-symbol">≋</span></div>
+        <div class="station-grid"><div class="station-copy"><h3 id="mixer-title">Turn the dial.<br><em>Change the trade-off.</em></h3><p>Where should a model draw the line before calling a track “popular”? Try a low threshold to catch more tracks or a high one to be more selective.</p><div class="instrument-note">These are precomputed <strong>training-fold</strong> results, not a new final-test prediction. Sliding the control doesn't retrain anything.</div></div><div class="instrument mixer-instrument"><div class="instrument-head"><span>TF–IDF / TRAINING-FOLD CHECK</span><span>INTERACTIVE THRESHOLD</span></div>
+          <div class="mixer-main"><div class="dial-visual" aria-hidden="true"><div class="dial-ring"><div class="dial-inner"><span>CUTOFF</span><strong id="dial-number">0.50</strong><small>drag slider ↔</small></div></div></div><div class="mixer-control"><label for="threshold">DECISION THRESHOLD</label><input id="threshold" type="range" min="5" max="95" step="5" value="50"><div class="slider-labels"><span>More called popular</span><span>Fewer called popular</span></div><div class="mix-foot" id="mix-foot"></div></div></div>
+          <div class="gauges" id="gauges"></div><div class="mixer-bottom">Precision: among flagged tracks, how many were actually popular? &nbsp;·&nbsp; Recall: how many popular tracks were caught?</div>
+          </div></div>
+      </article>
+
+      <article class="station" id="paradox" aria-labelledby="paradox-title">
+        <div class="station-label"><span class="station-number">04</span><span>THE IDENTICAL-WORDS PARADOX</span><span class="station-symbol">≠</span></div>
+        <div class="station-grid"><div class="station-copy"><h3 id="paradox-title">Same lyrics.<br><em>Different score.</em></h3><p>Some tracks have identical lyrics but different recorded popularity labels. No lyrics-only model can fully distinguish those cases from the words alone.</p><div class="instrument-note">The twin cards are a <strong>schematic illustration</strong>, not real song examples or actual scores.</div><button type="button" class="ghost-action" id="shuffle-pattern">Remix the pattern <span>↻</span></button></div><div class="instrument paradox-instrument"><div class="instrument-head"><span>AN IRREDUCIBLE AMBIGUITY</span><span>LYRICS-ONLY VIEW</span></div><div class="twins"><div class="twin"><div class="twin-label">ILLUSTRATIVE TRACK A</div><div class="redacted" id="redacted-a" aria-hidden="true"></div><div class="twin-outcome"><span>RECORDED POPULARITY</span><strong>Below 50</strong></div></div><div class="twin"><div class="twin-label">ILLUSTRATIVE TRACK B</div><div class="redacted" id="redacted-b" aria-hidden="true"></div><div class="twin-outcome higher"><span>RECORDED POPULARITY</span><strong>50 or above</strong></div></div></div><div class="paradox-stat"><strong>768</strong><span>identical-lyric groups with conflicting popularity labels</span><strong>1,893</strong><span>tracks affected within those groups</span></div><div class="paradox-caption">Same input to the lyrics-only model. Different recorded labels. No individual song data shown.</div></div></div>
+      </article>
+    </section>
+
+    <section class="verdict" id="verdict" aria-labelledby="verdict-title"><div class="section-cap"><span>THE FINDING</span><span>NOT A PRE-RELEASE HIT PREDICTION STUDY</span></div><div class="verdict-layout"><div><p class="eyebrow">CONCLUSION / IN THREE PARTS</p><h2 id="verdict-title">The lyrics <em>whisper.</em><br>They don't <span>decide.</span></h2><p>Word patterns show modest predictive signal. But when asked to produce reliable yes/no popularity calls, the fitted models do not beat a trivial all-positive rule on F1 at the fixed 0.50 threshold.</p></div><div class="conclusion-cards"><div class="conclusion-card"><span>01 / RANKING</span><strong>0.637</strong><p>Best held-out ROC–AUC, from lexical + sentiment features. Above chance, still modest.</p></div><div class="conclusion-card"><span>02 / CLASSIFICATION</span><strong>0.472</strong><p>Best fitted model's held-out F1 (TF–IDF), versus <b>0.628</b> for always predicting popular.</p></div><div class="conclusion-card"><span>03 / NEW ARTISTS</span><strong>0.602</strong><p>TF–IDF ROC–AUC in a separate artist-disjoint test; robustness signal, not a paired change estimate.</p></div></div></div>
+      <details class="methods"><summary>Open the evidence notes &amp; methodology <span aria-hidden="true">↗</span></summary><div class="methods-grid"><p><strong>Study definition</strong> — English-language subset of 15,405 tracks from the Muhammad Nakhaee Spotify audio-features-and-lyrics dataset. Popularity is the recorded dataset score, binarized at 50; no future success is predicted.</p><p><strong>Information allowed</strong> — Only lyrics-derived lexical, sentiment and TF–IDF features. Audio, artist identity, song title, and names are not model inputs. Artist/title information is used only for leakage-aware grouping checks.</p><p><strong>Evaluation</strong> — Primary holdout 3,081 tracks with identical-lyrics / repeated artist-title groups protected; threefold CV on training, seed 42. A separate 2,982-track artist-disjoint robustness holdout is not a paired comparison.</p><p><strong>Threshold interaction</strong> — Slider displays recorded pooled out-of-fold training statistics; it does not recalculate final-test metrics or run the model in the browser. Results are descriptive/predictive, not causal or proof that lyrics determine popularity.</p></div></details>
+    </section>
+  </main>
+  <footer class="footer"><div>LYRIC//LAB <span>© Independent portfolio research exhibit</span></div><div>Uses third-party Spotify-related research data · Not affiliated with or endorsed by Spotify · No raw lyrics shown</div><a href="#intro">Back to top ↑</a></footer>
+</body>
+</html>

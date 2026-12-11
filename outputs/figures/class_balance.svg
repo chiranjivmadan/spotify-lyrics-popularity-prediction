@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 410" role="img" aria-label="English analysis cohort class balance">
+<rect width="100%" height="100%" fill="white"/>
+<text x="420.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#243647">English analysis cohort class balance</text>
+<line x1="90" x2="90" y1="55" y2="315" stroke="#6b7785"/>
+<line x1="90" x2="800" y1="315" y2="315" stroke="#6b7785"/>
+<text x="80" y="319.0" text-anchor="end" font-family="sans-serif" font-size="12" fill="#52606d">0</text>
+<text x="80" y="254.0" text-anchor="end" font-family="sans-serif" font-size="12" fill="#52606d">2,250</text>
+<line x1="90" x2="800" y1="250.0" y2="250.0" stroke="#e7edf2"/>
+<text x="80" y="189.0" text-anchor="end" font-family="sans-serif" font-size="12" fill="#52606d">4,500</text>
+<line x1="90" x2="800" y1="185.0" y2="185.0" stroke="#e7edf2"/>
+<text x="80" y="124.0" text-anchor="end" font-family="sans-serif" font-size="12" fill="#52606d">6,750</text>
+<line x1="90" x2="800" y1="120.0" y2="120.0" stroke="#e7edf2"/>
+<text x="80" y="59.0" text-anchor="end" font-family="sans-serif" font-size="12" fill="#52606d">9,000</text>
+<line x1="90" x2="800" y1="55.0" y2="55.0" stroke="#e7edf2"/>
+<rect x="248.5" y="72.8" width="38.0" height="242.2" fill="#4f7897"/>
+<text x="267.5" y="67.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#243647">8,383</text>
+<text x="267.5" y="341" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#243647">Below 50</text>
+<rect x="603.5" y="112.1" width="38.0" height="202.9" fill="#4f7897"/>
+<text x="622.5" y="106.1" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#243647">7,022</text>
+<text x="622.5" y="341" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#243647">50 or above</text>
+<text x="18" y="185.0" transform="rotate(-90 18 185.0)" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#243647">Tracks</text>
+</svg>

@@ -1,0 +1,85 @@
+feature,bin,bin_order,group,tracks,share_pct
+Lyric length,0–99,0,50 or above,114,1.623469
+Lyric length,0–99,0,Below 50,326,3.888823
+Lyric length,100–199,1,50 or above,755,10.751923
+Lyric length,100–199,1,Below 50,1457,17.380413
+Lyric length,200–299,2,50 or above,1524,21.703218
+Lyric length,200–299,2,Below 50,2307,27.519981
+Lyric length,300–399,3,50 or above,1410,20.079749
+Lyric length,300–399,3,Below 50,1632,19.467971
+Lyric length,400–499,4,50 or above,871,12.403874
+Lyric length,400–499,4,Below 50,917,10.938805
+Lyric length,500–699,5,50 or above,1046,14.896041
+Lyric length,500–699,5,Below 50,1076,12.835500
+Lyric length,700–999,6,50 or above,666,9.484477
+Lyric length,700–999,6,Below 50,540,6.441608
+Lyric length,"1,000–1,499",7,50 or above,369,5.254913
+Lyric length,"1,000–1,499",7,Below 50,98,1.169033
+Lyric length,"1,500+",8,50 or above,267,3.802336
+Lyric length,"1,500+",8,Below 50,30,0.357867
+Lyric length,0–99,0,All tracks,440,2.856216
+Lyric length,100–199,1,All tracks,2212,14.358974
+Lyric length,200–299,2,All tracks,3831,24.868549
+Lyric length,300–399,3,All tracks,3042,19.746835
+Lyric length,400–499,4,All tracks,1788,11.606621
+Lyric length,500–699,5,All tracks,2122,13.774748
+Lyric length,700–999,6,All tracks,1206,7.828627
+Lyric length,"1,000–1,499",7,All tracks,467,3.031483
+Lyric length,"1,500+",8,All tracks,297,1.927945
+Vocabulary richness,<10%,0,50 or above,454,6.465394
+Vocabulary richness,<10%,0,Below 50,150,1.789336
+Vocabulary richness,10–19%,1,50 or above,1288,18.342353
+Vocabulary richness,10–19%,1,Below 50,778,9.280687
+Vocabulary richness,20–29%,2,50 or above,1935,27.556252
+Vocabulary richness,20–29%,2,Below 50,2151,25.659072
+Vocabulary richness,30–39%,3,50 or above,2032,28.937625
+Vocabulary richness,30–39%,3,Below 50,2715,32.386974
+Vocabulary richness,40–49%,4,50 or above,969,13.799487
+Vocabulary richness,40–49%,4,Below 50,1626,19.396397
+Vocabulary richness,50–59%,5,50 or above,256,3.645685
+Vocabulary richness,50–59%,5,Below 50,650,7.753787
+Vocabulary richness,60–79%,6,50 or above,72,1.025349
+Vocabulary richness,60–79%,6,Below 50,234,2.791363
+Vocabulary richness,80%+,7,50 or above,16,0.227855
+Vocabulary richness,80%+,7,Below 50,79,0.942383
+Vocabulary richness,<10%,0,All tracks,604,3.920805
+Vocabulary richness,10–19%,1,All tracks,2066,13.411230
+Vocabulary richness,20–29%,2,All tracks,4086,26.523856
+Vocabulary richness,30–39%,3,All tracks,4747,30.814671
+Vocabulary richness,40–49%,4,All tracks,2595,16.845180
+Vocabulary richness,50–59%,5,All tracks,906,5.881207
+Vocabulary richness,60–79%,6,All tracks,306,1.986368
+Vocabulary richness,80%+,7,All tracks,95,0.616683
+Sentiment,Very negative,0,50 or above,2133,30.375961
+Sentiment,Very negative,0,Below 50,2458,29.321245
+Sentiment,Negative,1,50 or above,355,5.055540
+Sentiment,Negative,1,Below 50,414,4.938566
+Sentiment,Neutral-ish,2,50 or above,258,3.674167
+Sentiment,Neutral-ish,2,Below 50,357,4.258619
+Sentiment,Positive,3,50 or above,400,5.696383
+Sentiment,Positive,3,Below 50,439,5.236789
+Sentiment,Very positive,4,50 or above,3876,55.197949
+Sentiment,Very positive,4,Below 50,4715,56.244781
+Sentiment,Very negative,0,All tracks,4591,29.802012
+Sentiment,Negative,1,All tracks,769,4.991886
+Sentiment,Neutral-ish,2,All tracks,615,3.992210
+Sentiment,Positive,3,All tracks,839,5.446284
+Sentiment,Very positive,4,All tracks,8591,55.767608
+Repetition,<2.5%,0,50 or above,2,0.028482
+Repetition,<2.5%,0,Below 50,0,0.000000
+Repetition,2.5–4.9%,1,50 or above,812,11.563657
+Repetition,2.5–4.9%,1,Below 50,1031,12.298700
+Repetition,5–9.9%,2,50 or above,4400,62.660211
+Repetition,5–9.9%,2,Below 50,5089,60.706191
+Repetition,10–19.9%,3,50 or above,1599,22.771290
+Repetition,10–19.9%,3,Below 50,2004,23.905523
+Repetition,20–39.9%,4,50 or above,193,2.748505
+Repetition,20–39.9%,4,Below 50,226,2.695932
+Repetition,40%+,5,50 or above,16,0.227855
+Repetition,40%+,5,Below 50,33,0.393654
+Repetition,<2.5%,0,All tracks,2,0.012983
+Repetition,2.5–4.9%,1,All tracks,1843,11.963648
+Repetition,5–9.9%,2,All tracks,9489,61.596884
+Repetition,10–19.9%,3,All tracks,3603,23.388510
+Repetition,20–39.9%,4,All tracks,419,2.719896
+Repetition,40%+,5,All tracks,49,0.318079

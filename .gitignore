@@ -1,0 +1,29 @@
+# Raw or row-level data and large artifacts
+**/spotify_songs*.csv
+**/*lyrics_raw*.csv
+**/raw/
+**/original_data/
+**/datasets/
+*.zip
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.parquet
+*.feather
+*.db
+*.sqlite
+*.sqlite3
+*.log
+# Secrets and local state
+.env
+.env.*
+*.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+__MACOSX/

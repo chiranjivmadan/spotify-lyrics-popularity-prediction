@@ -1,0 +1,14 @@
+{
+  "cohort_rows": 15405,
+  "class_counts": {
+    "Below 50": 8383,
+    "50 or above": 7022
+  },
+  "word_count_median": 336.0,
+  "word_count_q1": 231.0,
+  "word_count_q3": 517.0,
+  "median_words_by_class": {
+    "50 or above": 375.0,
+    "Below 50": 305.0
+  }
+}
